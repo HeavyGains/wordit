@@ -264,7 +264,9 @@ main {
   color: var(--text); background: var(--bg); border: 2px solid var(--line); border-radius: 14px;
   user-select: text; -webkit-user-select: text;
 }
-.goto-saved { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.goto-saved, .skipped-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.stats-skipped p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+.stats-skipped p.shown { margin-top: 10px; }
 
 /* ---------- Player, sub bar ---------- */
 
