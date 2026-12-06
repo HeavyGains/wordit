@@ -34,3 +34,8 @@ export function resume(profile, n) {
   profile.skipped = saved(profile).filter((g) => g !== game);
   return game;
 }
+
+// Puzzle numbers the player skipped by showing the word (finished, can't replay).
+export function shownWords(profile) {
+  return profile.history.filter((g) => g.skipped).map((g) => g.puzzle).sort((a, b) => a - b);
+}

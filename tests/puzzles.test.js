@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nextNumber, saveForLater, resume, saved, isFinished } from '../js/puzzles.js';
+import { nextNumber, saveForLater, resume, saved, isFinished, shownWords } from '../js/puzzles.js';
 
 const game = (puzzle, guesses = []) => ({ puzzle, answer: 'X', guesses, current: 'AB', status: 'playing' });
 
@@ -26,4 +26,9 @@ test('next puzzle steps over finished and saved ones', () => {
   assert.equal(nextNumber(p), 8);
   assert.ok(isFinished(p, 7));
   assert.ok(!isFinished(p, 6));
+});
+
+test('shown words lists skipped finished puzzles in order', () => {
+  const p = { next: 9, history: [{ puzzle: 8, skipped: true }, { puzzle: 2, won: true }, { puzzle: 4, skipped: true }] };
+  assert.deepEqual(shownWords(p), [4, 8]);
 });

@@ -1,14 +1,14 @@
-import { MAX_GUESSES, scoreGuess, keyboardMarks, isWin, answerFor } from './logic.js?v=mwvfuzw2';
-import { ANSWERS } from './words.js?v=mwvfuzw2';
-import { ALLOWED } from './allowed.js?v=mwvfuzw2';
-import { ANSWERS5 } from './words5.js?v=mwvfuzw2';
-import { ALLOWED5 } from './allowed5.js?v=mwvfuzw2';
-import { getPlayers, addPlayer, renamePlayer, removePlayer, getPlayer, setPlayer, getLength, setLength, loadProfile, saveProfile } from './store.js?v=mwvfuzw2';
-import { computeStats } from './stats.js?v=mwvfuzw2';
-import { analyzeGame, gameSkill, qualityStats } from './quality.js?v=mwvfuzw2';
-import { nextNumber, saveForLater, resume, saved as savedGames } from './puzzles.js?v=mwvfuzw2';
-import { firstEmpty, isComplete, typeLetter, backspace } from './edit.js?v=mwvfuzw2';
-import { setupPWA } from './pwa.js?v=mwvfuzw2';
+import { MAX_GUESSES, scoreGuess, keyboardMarks, isWin, answerFor } from './logic.js?v=mxbmk95c';
+import { ANSWERS } from './words.js?v=mxbmk95c';
+import { ALLOWED } from './allowed.js?v=mxbmk95c';
+import { ANSWERS5 } from './words5.js?v=mxbmk95c';
+import { ALLOWED5 } from './allowed5.js?v=mxbmk95c';
+import { getPlayers, addPlayer, renamePlayer, removePlayer, getPlayer, setPlayer, getLength, setLength, loadProfile, saveProfile } from './store.js?v=mxbmk95c';
+import { computeStats } from './stats.js?v=mxbmk95c';
+import { analyzeGame, gameSkill, qualityStats } from './quality.js?v=mxbmk95c';
+import { nextNumber, saveForLater, resume, saved as savedGames, shownWords } from './puzzles.js?v=mxbmk95c';
+import { firstEmpty, isComplete, typeLetter, backspace } from './edit.js?v=mxbmk95c';
+import { setupPWA } from './pwa.js?v=mxbmk95c';
 
 const ROWS = ['QWERTYUIOP', 'ASDFGHJKL', '+ZXCVBNM-']; // + = Enter, - = Back
 const REVEAL_MS = 260; // delay between tiles flipping
@@ -558,6 +558,8 @@ function showStats() {
       <span class="bar lost" style="width:${Math.max(8, ((s.played - s.wins) / max) * 100)}%">${s.played - s.wins}</span>
     </div>`;
 
+  showSkipped();
+
   const recent = profile.history.slice(-10).reverse();
   document.getElementById('stats-recent').innerHTML = recent.length
     ? recent.map((g) => `
@@ -567,6 +569,26 @@ function showStats() {
   setRecentOpen(false); // always start hidden so the screen can be shown without spoilers
   statsEl.hidden = false;
 }
+
+// Skipped puzzles: saved-for-later ones can be tapped to play; ones where the
+// word was shown are just listed by number (no spoilers).
+function showSkipped() {
+  const list = savedGames(profile);
+  const shown = shownWords(profile);
+  const btn = (g) => `<button type="button" class="icon-btn" data-n="${g.puzzle}">#${g.puzzle}${g.guesses.length ? ` \u00b7 ${g.guesses.length} tried` : ''}</button>`;
+  let html = list.length
+    ? `<p>Saved for later. Tap one to play it.</p><div class="skipped-list">${list.map(btn).join('')}</div>`
+    : '<p>None saved for later.</p>';
+  if (shown.length) html += `<p class="shown">Word shown: ${shown.map((n) => '#' + n).join(', ')}</p>`;
+  document.getElementById('stats-skipped').innerHTML = html;
+}
+
+document.getElementById('stats-skipped').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-n]');
+  if (!b) return;
+  statsEl.hidden = true;
+  goTo(Number(b.dataset.n));
+});
 
 document.getElementById('stats-btn').addEventListener('click', () => { if (!busy) showStats(); });
 document.getElementById('result-stats').addEventListener('click', showStats);
