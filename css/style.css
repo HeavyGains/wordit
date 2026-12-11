@@ -323,7 +323,7 @@ main {
 .picker-btn.current { outline: 3px solid var(--text); outline-offset: 2px; }
 .picker-btn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .picker-list[hidden], .picker-foot [hidden], .name-row[hidden] { display: none; }
-.picker-foot { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
+.picker-foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
 .picker-msg { color: var(--near); }
 .picker-msg:empty { display: none; }
 .edit-row { display: flex; gap: 8px; width: 100%; }

@@ -1,14 +1,15 @@
-import { MAX_GUESSES, scoreGuess, keyboardMarks, isWin, answerFor } from './logic.js?v=mxbmk95c';
-import { ANSWERS } from './words.js?v=mxbmk95c';
-import { ALLOWED } from './allowed.js?v=mxbmk95c';
-import { ANSWERS5 } from './words5.js?v=mxbmk95c';
-import { ALLOWED5 } from './allowed5.js?v=mxbmk95c';
-import { getPlayers, addPlayer, renamePlayer, removePlayer, getPlayer, setPlayer, getLength, setLength, loadProfile, saveProfile } from './store.js?v=mxbmk95c';
-import { computeStats } from './stats.js?v=mxbmk95c';
-import { analyzeGame, gameSkill, qualityStats } from './quality.js?v=mxbmk95c';
-import { nextNumber, saveForLater, resume, saved as savedGames, shownWords } from './puzzles.js?v=mxbmk95c';
-import { firstEmpty, isComplete, typeLetter, backspace } from './edit.js?v=mxbmk95c';
-import { setupPWA } from './pwa.js?v=mxbmk95c';
+import { MAX_GUESSES, scoreGuess, keyboardMarks, isWin, answerFor } from './logic.js?v=mxidz857';
+import { ANSWERS } from './words.js?v=mxidz857';
+import { ALLOWED } from './allowed.js?v=mxidz857';
+import { ANSWERS5 } from './words5.js?v=mxidz857';
+import { ALLOWED5 } from './allowed5.js?v=mxidz857';
+import { getPlayers, addPlayer, renamePlayer, removePlayer, getPlayer, setPlayer, getLength, setLength, loadProfile, saveProfile } from './store.js?v=mxidz857';
+import { computeStats } from './stats.js?v=mxidz857';
+import { analyzeGame, gameSkill, qualityStats } from './quality.js?v=mxidz857';
+import { nextNumber, saveForLater, resume, saved as savedGames, shownWords } from './puzzles.js?v=mxidz857';
+import { firstEmpty, isComplete, typeLetter, backspace } from './edit.js?v=mxidz857';
+import { setupPWA } from './pwa.js?v=mxidz857';
+import { backupLink, restoreFromLink } from './backup.js?v=mxidz857';
 
 const ROWS = ['QWERTYUIOP', 'ASDFGHJKL', '+ZXCVBNM-']; // + = Enter, - = Back
 const REVEAL_MS = 260; // delay between tiles flipping
@@ -417,6 +418,7 @@ document.getElementById('breakdown-close').addEventListener('click', () => { bre
 // ---------- Player picker ----------
 
 let editing = false; // picker shows rename/remove rows
+let backupUrl = null; // link holding every player's saves, built when the picker opens
 
 function pickerMsg(text) { document.getElementById('picker-msg').textContent = text; }
 
@@ -435,6 +437,10 @@ function showPicker(edit = false) {
   const editBtn = document.getElementById('picker-edit');
   editBtn.hidden = !players.length;
   editBtn.textContent = editing ? 'Done' : 'Edit players';
+  document.getElementById('picker-backup').hidden = !players.length || editing;
+  // Build the backup link now: phones only allow Share/Copy straight from a tap.
+  backupUrl = null;
+  if (players.length) backupLink().then((u) => { backupUrl = u; });
   document.getElementById('picker-close').hidden = !player || editing;
   pickerMsg('');
   pickerEl.hidden = false;
@@ -512,6 +518,26 @@ document.getElementById('name-form').addEventListener('submit', (e) => {
   startAs(name);
 });
 document.getElementById('picker-edit').addEventListener('click', () => showPicker(!editing));
+// Share (or copy) one link holding every player's saves on this phone.
+document.getElementById('picker-backup').addEventListener('click', async () => {
+  const url = backupUrl;
+  if (!url) { pickerMsg('One moment, then tap again.'); return; }
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'WORDIT saves', text: 'Tap to restore WORDIT saves', url });
+      pickerMsg('Backup sent. Keep it somewhere safe, like Notes.');
+    } catch (e) {
+      if (e && e.name !== 'AbortError') pickerMsg('Could not share the backup.');
+    }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    pickerMsg('Backup link copied. Paste it somewhere safe, like Notes.');
+  } catch {
+    pickerMsg('Could not copy the backup link.');
+  }
+});
 document.getElementById('picker-close').addEventListener('click', () => { pickerEl.hidden = true; });
 
 document.getElementById('mode-btn').addEventListener('click', () => {
@@ -606,9 +632,13 @@ document.getElementById('stats-close').addEventListener('click', () => { statsEl
 // ---------- Start ----------
 
 buildKeyboard();
+// Opened from a backup link: bring those saves onto this phone first.
+const restored = await restoreFromLink();
 const saved = getPlayer();
 if (saved) startAs(saved);
 else { buildBoard(); showPicker(); }
+if (restored === null) toast('That backup link is broken');
+else if (restored.length) toast(`Restored saves for ${restored.join(', ')}`);
 window.worditStarted = true;
 document.getElementById('stuck').hidden = true;
 setupPWA();
