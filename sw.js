@@ -3,8 +3,8 @@
 // new release shows up right away; see the fetch handler for the details.
 // VERSION and ASSETS are rewritten by `npm run bump`; a new VERSION makes
 // phones install this worker again and drop the old cache.
-const VERSION = 'mxidz857';
-const ASSETS = ["./","index.html","manifest.webmanifest","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","css/style.css?v=mxidz857","js/allowed.js?v=mxidz857","js/allowed5.js?v=mxidz857","js/app.js?v=mxidz857","js/backup.js?v=mxidz857","js/edit.js?v=mxidz857","js/logic.js?v=mxidz857","js/puzzles.js?v=mxidz857","js/pwa.js?v=mxidz857","js/quality.js?v=mxidz857","js/stats.js?v=mxidz857","js/store.js?v=mxidz857","js/words.js?v=mxidz857","js/words5.js?v=mxidz857"];
+const VERSION = 'mxie6lrm';
+const ASSETS = ["./","index.html","manifest.webmanifest","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","css/style.css?v=mxie6lrm","js/allowed.js?v=mxie6lrm","js/allowed5.js?v=mxie6lrm","js/app.js?v=mxie6lrm","js/backup.js?v=mxie6lrm","js/edit.js?v=mxie6lrm","js/logic.js?v=mxie6lrm","js/puzzles.js?v=mxie6lrm","js/pwa.js?v=mxie6lrm","js/quality.js?v=mxie6lrm","js/stats.js?v=mxie6lrm","js/store.js?v=mxie6lrm","js/words.js?v=mxie6lrm","js/words5.js?v=mxie6lrm"];
 const CACHE = `wordit-${VERSION}`;
 
 self.addEventListener('install', (e) => {

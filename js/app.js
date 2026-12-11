@@ -1,15 +1,15 @@
-import { MAX_GUESSES, scoreGuess, keyboardMarks, isWin, answerFor } from './logic.js?v=mxidz857';
-import { ANSWERS } from './words.js?v=mxidz857';
-import { ALLOWED } from './allowed.js?v=mxidz857';
-import { ANSWERS5 } from './words5.js?v=mxidz857';
-import { ALLOWED5 } from './allowed5.js?v=mxidz857';
-import { getPlayers, addPlayer, renamePlayer, removePlayer, getPlayer, setPlayer, getLength, setLength, loadProfile, saveProfile } from './store.js?v=mxidz857';
-import { computeStats } from './stats.js?v=mxidz857';
-import { analyzeGame, gameSkill, qualityStats } from './quality.js?v=mxidz857';
-import { nextNumber, saveForLater, resume, saved as savedGames, shownWords } from './puzzles.js?v=mxidz857';
-import { firstEmpty, isComplete, typeLetter, backspace } from './edit.js?v=mxidz857';
-import { setupPWA } from './pwa.js?v=mxidz857';
-import { backupLink, restoreFromLink } from './backup.js?v=mxidz857';
+import { MAX_GUESSES, scoreGuess, keyboardMarks, isWin, answerFor } from './logic.js?v=mxie6lrm';
+import { ANSWERS } from './words.js?v=mxie6lrm';
+import { ALLOWED } from './allowed.js?v=mxie6lrm';
+import { ANSWERS5 } from './words5.js?v=mxie6lrm';
+import { ALLOWED5 } from './allowed5.js?v=mxie6lrm';
+import { getPlayers, addPlayer, renamePlayer, removePlayer, getPlayer, setPlayer, getLength, setLength, loadProfile, saveProfile } from './store.js?v=mxie6lrm';
+import { computeStats } from './stats.js?v=mxie6lrm';
+import { analyzeGame, gameSkill, qualityStats } from './quality.js?v=mxie6lrm';
+import { nextNumber, saveForLater, resume, saved as savedGames, shownWords } from './puzzles.js?v=mxie6lrm';
+import { firstEmpty, isComplete, typeLetter, backspace } from './edit.js?v=mxie6lrm';
+import { setupPWA } from './pwa.js?v=mxie6lrm';
+import { backupLink, restoreFromLink } from './backup.js?v=mxie6lrm';
 
 const ROWS = ['QWERTYUIOP', 'ASDFGHJKL', '+ZXCVBNM-']; // + = Enter, - = Back
 const REVEAL_MS = 260; // delay between tiles flipping

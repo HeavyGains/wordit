@@ -3,13 +3,14 @@
 // they move to a new address (or a new phone). The saves ride in the part of
 // the link after '#', which never leaves the phone and survives the old
 // address redirecting to the new one.
-import { findName } from './store.js?v=mxidz857';
+import { findName } from './store.js?v=mxie6lrm';
 
 const PREFIX = 'wordit.';
 const HASH_KEY = 'saves=';
 
-// Where restore links open. Empty = this page's own address.
-export const HOME_URL = '';
+// Where restore links open: WORDIT's home on heavygames.win, so a backup made
+// on the old github.io address restores straight onto the new one.
+export const HOME_URL = 'https://wordit.heavygames.win/';
 
 // ---------- pure helpers (tested) ----------
 
