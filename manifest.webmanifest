@@ -1,7 +1,7 @@
 {
   "name": "WORDIT",
   "short_name": "WORDIT",
-  "description": "A 6-letter word guessing game for Jason and Amy.",
+  "description": "Guess the hidden 6-letter word. A new puzzle every time, with stats to track your streak.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
