@@ -3,7 +3,7 @@
 // they move to a new address (or a new phone). The saves ride in the part of
 // the link after '#', which never leaves the phone and survives the old
 // address redirecting to the new one.
-import { findName } from './store.js?v=mxie6lrm';
+import { findName } from './store.js?v=my4z425i';
 
 const PREFIX = 'wordit.';
 const HASH_KEY = 'saves=';

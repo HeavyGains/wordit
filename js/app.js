@@ -1,15 +1,15 @@
-import { MAX_GUESSES, scoreGuess, keyboardMarks, isWin, answerFor } from './logic.js?v=mxie6lrm';
-import { ANSWERS } from './words.js?v=mxie6lrm';
-import { ALLOWED } from './allowed.js?v=mxie6lrm';
-import { ANSWERS5 } from './words5.js?v=mxie6lrm';
-import { ALLOWED5 } from './allowed5.js?v=mxie6lrm';
-import { getPlayers, addPlayer, renamePlayer, removePlayer, getPlayer, setPlayer, getLength, setLength, loadProfile, saveProfile } from './store.js?v=mxie6lrm';
-import { computeStats } from './stats.js?v=mxie6lrm';
-import { analyzeGame, gameSkill, qualityStats } from './quality.js?v=mxie6lrm';
-import { nextNumber, saveForLater, resume, saved as savedGames, shownWords } from './puzzles.js?v=mxie6lrm';
-import { firstEmpty, isComplete, typeLetter, backspace } from './edit.js?v=mxie6lrm';
-import { setupPWA } from './pwa.js?v=mxie6lrm';
-import { backupLink, restoreFromLink } from './backup.js?v=mxie6lrm';
+import { MAX_GUESSES, scoreGuess, keyboardMarks, isWin, answerFor } from './logic.js?v=my4z425i';
+import { ANSWERS } from './words.js?v=my4z425i';
+import { ALLOWED } from './allowed.js?v=my4z425i';
+import { ANSWERS5 } from './words5.js?v=my4z425i';
+import { ALLOWED5 } from './allowed5.js?v=my4z425i';
+import { getPlayers, addPlayer, renamePlayer, removePlayer, getPlayer, setPlayer, getLength, setLength, loadProfile, saveProfile } from './store.js?v=my4z425i';
+import { computeStats } from './stats.js?v=my4z425i';
+import { analyzeGame, gameSkill, qualityStats } from './quality.js?v=my4z425i';
+import { nextNumber, saveForLater, resume, saved as savedGames, shownWords } from './puzzles.js?v=my4z425i';
+import { firstEmpty, isComplete, typeLetter, backspace } from './edit.js?v=my4z425i';
+import { setupPWA } from './pwa.js?v=my4z425i';
+import { backupLink, restoreFromLink } from './backup.js?v=my4z425i';
 
 const ROWS = ['QWERTYUIOP', 'ASDFGHJKL', '+ZXCVBNM-']; // + = Enter, - = Back
 const REVEAL_MS = 260; // delay between tiles flipping
@@ -250,6 +250,8 @@ function submit() {
   }
   const rowIndex = state.guesses.length;
   state.guesses.push(guess);
+  // A puzzle counts as played at its first guess. Counted on heavygames.win/admin by play.js (see index.html).
+  if (rowIndex === 0) window.hgPlays = (window.hgPlays || 0) + 1;
   state.current = '';
   cursor = null;
   if (isWin(guess, state.answer)) state.status = 'won';
